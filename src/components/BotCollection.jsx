@@ -14,7 +14,6 @@ function BotCollection() {
       .catch((err) => console.error("Error fetching bots:", err));
   }, []);
 
-  // Handle deleting a bot
   const handleDelete = async (id) => {
     try {
       await fetch(`http://localhost:3001/bots/${id}`, { method: "DELETE" });
@@ -24,7 +23,6 @@ function BotCollection() {
     }
   };
 
-  // Navigate to bot details page
   const handleViewDetails = (id) => {
     navigate(`/bots/${id}`);
   };
@@ -58,7 +56,7 @@ function BotCollection() {
                   variant="danger"
                   size="sm"
                   onClick={(e) => {
-                    e.stopPropagation(); // Prevent triggering details
+                    e.stopPropagation();
                     handleDelete(bot.id);
                   }}
                 >

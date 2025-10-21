@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { Card, Button } from "react-bootstrap";
 
 function BotDetail() {
-  const { id } = useParams(); // get the bot id from the URL
+  const { id } = useParams();
   const [bot, setBot] = useState(null);
   const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ function BotDetail() {
 
   const handleAddToArmy = async () => {
     try {
-      // Check if bot already exists in army to avoid duplicates
+      // Checking if bot already exists in army to avoid duplicates
       const res = await fetch("http://localhost:3001/army");
       const army = await res.json();
 
@@ -28,7 +28,7 @@ function BotDetail() {
         return;
       }
 
-      // Add bot to army
+      // Adding bot to army
       await fetch("http://localhost:3001/army", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

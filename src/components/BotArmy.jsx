@@ -4,7 +4,6 @@ import { Card, Button } from "react-bootstrap";
 function BotArmy() {
   const [army, setArmy] = useState([]);
 
-  // Fetch bots from the army database
   useEffect(() => {
     fetch("http://localhost:3001/army")
       .then((res) => res.json())
@@ -12,7 +11,7 @@ function BotArmy() {
       .catch((err) => console.error("Error fetching army:", err));
   }, []);
 
-  // Handle discharge of a bot from the army
+  
   const handleDischarge = async (id) => {
     try {
       await fetch(`http://localhost:3001/army/${id}`, { method: "DELETE" });
