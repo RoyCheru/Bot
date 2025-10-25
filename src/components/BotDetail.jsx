@@ -7,7 +7,6 @@ function BotDetail() {
   const [bot, setBot] = useState(null);
   const navigate = useNavigate();
 
-  // Fetch the bot details by ID
   useEffect(() => {
     fetch(`http://localhost:3001/bots/${id}`)
       .then((res) => res.json())
@@ -18,7 +17,7 @@ function BotDetail() {
 
   const handleAddToArmy = async () => {
     try {
-      // Checking if bot already exists in army to avoid duplicates
+      
       const res = await fetch("http://localhost:3001/army");
       const army = await res.json();
 
@@ -28,7 +27,6 @@ function BotDetail() {
         return;
       }
 
-      // Adding bot to army
       await fetch("http://localhost:3001/army", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
